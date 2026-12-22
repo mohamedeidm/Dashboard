@@ -198,6 +198,12 @@ select.pillsel{border-radius:999px!important;font-weight:700}
     <button type="submit" class="add">دخول</button>
     <button type="button" id="authSignup">حساب جديد</button>
    </div>
+   <div style="text-align:center"><a href="#" id="authForgot" style="font-size:12px;color:var(--mu)">نسيت كلمة المرور؟</a></div>
+  </form>
+  <form id="resetForm" style="display:none">
+   <input id="resetPass" type="password" placeholder="كلمة المرور الجديدة" autocomplete="new-password" required minlength="6">
+   <div id="resetMsg"></div>
+   <button type="submit" class="add">حفظ كلمة المرور</button>
   </form>
  </div>
 </div>
@@ -568,8 +574,29 @@ async function handleSession(sess){
   $('authgate').style.display='flex';
  }
 }
-_sb.auth.onAuthStateChange((event,session)=>{handleSession(session)});
+_sb.auth.onAuthStateChange((event,session)=>{
+ if(event==='PASSWORD_RECOVERY'){$('authForm').style.display='none';$('resetForm').style.display='grid';$('authgate').style.display='flex';return}
+ handleSession(session);
+});
 _sb.auth.getSession().then(({data})=>handleSession(data.session));
+$('authForgot').onclick=async e=>{
+ e.preventDefault();
+ const email=$('authEmail').value.trim();
+ if(!email){$('authMsg').textContent='اكتب إيميلك فوق الأول وبعدين دوس هنا.';return}
+ $('authMsg').textContent='بنبعتلك رابط...';
+ const{error}=await _sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+ $('authMsg').textContent=error?'ماقدرتش أبعت الرابط: '+error.message:'اتبعتلك رابط إعادة تعيين كلمة المرور على الإيميل (شيّك على الـ Spam كمان).';
+};
+$('resetForm').onsubmit=async e=>{
+ e.preventDefault();
+ $('resetMsg').textContent='';
+ const pass=$('resetPass').value;
+ if(pass.length<6){$('resetMsg').textContent='لازم 6 حروف على الأقل.';return}
+ const{error}=await _sb.auth.updateUser({password:pass});
+ if(error){$('resetMsg').textContent='ماقدرتش أغيّر الباسورد: '+error.message;return}
+ $('resetForm').style.display='none';$('authForm').style.display='grid';
+ $('authMsg').textContent='اتغيّرت كلمة المرور، سجّل دخول.';
+};
 $('authForm').onsubmit=async e=>{
  e.preventDefault();
  $('authMsg').textContent='';
