@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Assets Dashboard</title>
+<title>Nexus</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 104 104'%3E%3Crect width='104' height='104' rx='20' fill='%2310192b'/%3E%3Ccircle cx='28' cy='28' r='8' fill='%234a7bb5'/%3E%3Ccircle cx='76' cy='28' r='8' fill='%234a7bb5'/%3E%3Ccircle cx='28' cy='76' r='8' fill='%234a7bb5'/%3E%3Ccircle cx='76' cy='76' r='8' fill='%234a7bb5'/%3E%3Cline x1='28' y1='28' x2='76' y2='76' stroke='%234a7bb5' stroke-width='10' stroke-linecap='round'/%3E%3Cline x1='76' y1='28' x2='28' y2='76' stroke='white' stroke-width='10' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{--bg1:#ffffff;--bg2:#eef2f8;--bg3:#e3e9f2;--glass:rgba(255,255,255,.70);--glass2:rgba(255,255,255,.88);--line:rgba(255,255,255,.95);--tx:#0f1f38;--mu:#5b6b85;--a1:#1e3a5f;--a2:#2c5282;--a3:#6b8f7c;--a4:#b56b6b;--a5:#b8923a;
@@ -187,8 +188,8 @@ select.pillsel{border-radius:999px!important;font-weight:700}
 <body>
 <div id="authgate">
  <div class="box glass">
-  <h1>Assets Dashboard</h1>
-  <div class="sub2">T3G</div>
+  <h1>Nexus</h1>
+  <div class="sub2">Asset &amp; Operations Dashboard</div>
   <form id="authForm">
    <input id="authEmail" type="email" placeholder="الإيميل" autocomplete="username" required>
    <input id="authPass" type="password" placeholder="كلمة المرور" autocomplete="current-password" required minlength="6">
@@ -202,7 +203,7 @@ select.pillsel{border-radius:999px!important;font-weight:700}
 </div>
 <div class="bg"></div>
 <aside class="side glass" id="sb">
- <div class="brand"><span class="logo">AD</span><b class="bt">Assets Dashboard</b><button id="sbt" class="sbt" title="طي / فتح القائمة" aria-label="طي القائمة">☰</button></div>
+ <div class="brand"><span class="logo">NX</span><b class="bt">Nexus</b><button id="sbt" class="sbt" title="طي / فتح القائمة" aria-label="طي القائمة">☰</button></div>
  <div class="scr">
 <div id="cosec">
  <div class="grp">الشركة</div>
@@ -390,7 +391,7 @@ $('esv').onclick=async()=>{const r=D.find(x=>x.id===editId);if(!r)return;try{awa
 const APP=location.origin+location.pathname;
 function openFromHash(){const id=location.hash.slice(1);const r=id&&D.find(x=>x.id===id);if(r)openHist(r)}
 addEventListener('hashchange',openFromHash);
-$('hqr').onclick=()=>{const r=hcur;if(!r)return;if(typeof QRCode==='undefined'){$('msg').textContent='مكتبة QR مش متحمّلة.';return}const box=document.createElement('div');new QRCode(box,{text:APP+'#'+r.id,width:220,height:220});setTimeout(()=>{const cv=box.querySelector('canvas');const src=cv?cv.toDataURL('image/png'):((box.querySelector('img')||{}).src||'');if(!src){$('msg').textContent='ماقدرتش أعمل QR.';return}const e=esc;dl('label-'+(r.sn||r.id)+'.html',`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>ملصق جهاز</title><style>body{font-family:Tahoma,Arial,sans-serif;display:flex;justify-content:center;padding:30px}.l{border:2px solid #111;border-radius:12px;padding:16px 20px;text-align:center;width:260px}.l img{width:200px;height:200px}.l b{display:block;font-size:18px;margin:6px 0}@media print{button{display:none}}</style></head><body><div class="l"><div>Assets Dashboard</div><img src="${src}" alt="QR"><b>${e(r.t)} ${e(r.b)}</b><div>${e(r.m)}</div><div>SN: ${e(r.sn)||'—'}</div><button onclick="print()" style="margin-top:12px">طباعة</button></div></body></html>`)},200)};
+$('hqr').onclick=()=>{const r=hcur;if(!r)return;if(typeof QRCode==='undefined'){$('msg').textContent='مكتبة QR مش متحمّلة.';return}const box=document.createElement('div');new QRCode(box,{text:APP+'#'+r.id,width:220,height:220});setTimeout(()=>{const cv=box.querySelector('canvas');const src=cv?cv.toDataURL('image/png'):((box.querySelector('img')||{}).src||'');if(!src){$('msg').textContent='ماقدرتش أعمل QR.';return}const e=esc;dl('label-'+(r.sn||r.id)+'.html',`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>ملصق جهاز</title><style>body{font-family:Tahoma,Arial,sans-serif;display:flex;justify-content:center;padding:30px}.l{border:2px solid #111;border-radius:12px;padding:16px 20px;text-align:center;width:260px}.l img{width:200px;height:200px}.l b{display:block;font-size:18px;margin:6px 0}@media print{button{display:none}}</style></head><body><div class="l"><div>Nexus</div><img src="${src}" alt="QR"><b>${e(r.t)} ${e(r.b)}</b><div>${e(r.m)}</div><div>SN: ${e(r.sn)||'—'}</div><button onclick="print()" style="margin-top:12px">طباعة</button></div></body></html>`)},200)};
 $('lgb').onclick=async()=>{const ids=[...new Set(LG.map(x=>x.u).filter(Boolean))];let ps={};try{if(ids.length)ps=await curUser.profiles(ids)}catch(e){}$('lgl').innerHTML=LG.length?LG.map(x=>`<div class="hi"><b>${esc(x.t)}</b><span>${esc(new Date(x.ts).toLocaleString('ar-EG'))} · ${esc((ps[x.u]&&ps[x.u].name)||'مستخدم')}</span></div>`).join(''):'<div class="empty">مفيش تعديلات متسجلة لسه</div>';$('lgd').showModal()};$('lgx').onclick=()=>$('lgd').close();
 let xcol=null,XA=[],XS={l:'',t:'',q:'',page:1},xe='';
 let ccol=null,COS=[],DA=[],XAA=[],LGA=[],CO=(()=>{try{return localStorage.getItem('co')||'t3g'}catch(e){return 't3g'}})();const inCo=r=>CO==='__all__'||(r.co||'t3g')===CO;
