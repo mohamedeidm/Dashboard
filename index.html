@@ -183,6 +183,24 @@ select.pillsel{border-radius:999px!important;font-weight:700}
 .pgb.on{background:linear-gradient(135deg,var(--a1),#1b2d63);border-color:transparent}
 .rm summary{transition:background .15s}
 .rm summary:hover{background:var(--gb)!important}
+
+/* ===== Navy & White, sharp-edge override ===== */
+:root{--bg1:#ffffff;--bg2:#ffffff;--bg3:#f3f5f9;--tx:#0b1f3a;--mu:#5b6b85;--a1:#0b1f3a;--a2:#14305a;--g1:#ffffff;--g2:#ffffff;--gb:#d7dee8;--hl:rgba(255,255,255,0);--glass:#ffffff;--glass2:#ffffff;--line:#d7dee8}
+:root[data-theme="dark"]{--bg1:#0b1930;--bg2:#0b1930;--bg3:#0e2140;--tx:#f2f5fa;--mu:#9fb0c7;--a1:#dbe8fb;--a2:#9fc1ef;--g1:#122849;--g2:#122849;--gb:#1d3a63;--glass:#122849;--glass2:#122849;--line:#1d3a63}
+*,*::before,*::after{border-radius:0!important}
+body,.main{background:var(--bg1)!important}
+.bg{display:none!important}
+.side.glass{background:#0b1f3a!important;border:none!important;box-shadow:none!important}
+.side.glass *{color:#eef2f8!important}
+.side .grp{color:#9fb0c7!important}
+.side .ni:hover{background:rgba(255,255,255,.08)!important}
+.side .ni.on{background:rgba(255,255,255,.14)!important;border:1px solid rgba(255,255,255,.25)!important}
+.side input,.side select{background:rgba(255,255,255,.08)!important;color:#fff!important;border:1px solid rgba(255,255,255,.2)!important}
+.logo{background:#ffffff!important;color:#0b1f3a!important}
+.coi{background:#0b1f3a!important}
+.add,button.add{background:#0b1f3a!important;color:#fff!important}
+.chip{background:#0b1f3a!important;color:#fff!important;border:none!important}
+th{background:#0b1f3a!important;color:#fff!important}
 </style>
 </head>
 <body>
@@ -479,7 +497,7 @@ $('coadd').onclick=()=>{if(!ccol){$('msg').textContent='إضافة شركة مح
 $('coren').onclick=()=>{if(!ccol){$('msg').textContent='التعديل محتاج تفتح الصفحة بحسابك على Claude.';return}if(CO==='__all__'){$('msg').textContent='اختار شركة محددة الأول.';return}coMode='ren';$('coh').textContent='تغيير اسم الشركة';$('con').value=cur().name||'';$('cod').showModal()};
 $('cocn').onclick=()=>$('cod').close();
 $('codel').onclick=async()=>{if(!ccol||!col||!xcol){$('msg').textContent='الحذف محتاج تفتح الصفحة بحسابك على Claude.';return}if(CO==='__all__'){$('msg').textContent='اختار شركة محددة لتمسحها.';return}if(CO==='t3g'){$('msg').textContent='مش ممكن تمسح شركة T3G الافتراضية.';return}const n=cur().name||CO;const devs=DA.filter(r=>(r.co||'t3g')===CO);const asts=XAA.filter(r=>(r.co||'t3g')===CO);if(!confirm('هتمسح شركة «'+n+'» وكل أجهزتها ('+devs.length+' جهاز، '+asts.length+' أصل) نهائيًا. متأكد؟'))return;try{await Promise.all(devs.map(r=>col.doc(r.id).delete()));await Promise.all(asts.map(r=>xcol.doc(r.id).delete()));await ccol.doc(CO).delete();setCo('t3g');logit('مسح شركة: '+n+' ('+devs.length+' جهاز، '+asts.length+' أصل)');$('msg').textContent=''}catch(e){$('msg').textContent='ماقدرتش أمسح: '+((e&&e.message)||'ليس لديك صلاحية التعديل.')}};
-$('cosv').onclick=async()=>{const n=$('con').value.trim();if(!n){$('con').focus();return}try{if(coMode==='add'){const ref=await ccol.add({name:n,o:Date.now()});logit('أضاف شركة: '+n);$('cod').close();if(ref&&ref.id){if(!COS.some(c=>c.id===ref.id))COS.push({id:ref.id,name:n,o:Date.now()});setCo(ref.id);$('msg').textContent='اتضافت شركة «'+n+'». اختار ملف Excel لتستورد بياناتها.';$('imf').click()}else{$('msg').textContent=''}}else{await ccol.doc(CO).set({name:n,o:cur().o||1});logit('غيّر اسم الشركة إلى '+n);$('cod').close();$('msg').textContent=''}}catch(e){$('msg').textContent='ماقدرتش أحفظ: '+((e&&e.message)||'ليس لديك صلاحية التعديل.')}};
+$('cosv').onclick=async()=>{const n=$('con').value.trim();if(!n){$('con').focus();return}try{if(coMode==='add'){const ref=await ccol.add({name:n,o:Date.now()});logit('أضاف شركة: '+n);$('cod').close();if(ref&&ref.id){setCo(ref.id);$('msg').textContent='اتضافت شركة «'+n+'». اختار ملف Excel لتستورد بياناتها.';$('imf').click()}else{$('msg').textContent=''}}else{await ccol.doc(CO).set({name:n,o:cur().o||1});logit('غيّر اسم الشركة إلى '+n);$('cod').close();$('msg').textContent=''}}catch(e){$('msg').textContent='ماقدرتش أحفظ: '+((e&&e.message)||'ليس لديك صلاحية التعديل.')}};
 function mdraw(){const all=[];D.forEach(r=>(r.mt||[]).forEach(e=>all.push({k:'d',r,e,nm:[r.t,r.b,r.m].filter(Boolean).join(' ')+(r.n?' — '+r.n:'')})));XA.forEach(r=>(r.mt||[]).forEach(e=>all.push({k:'x',r,e,nm:[r.t,r.b,r.m].filter(Boolean).join(' ')+(r.l?' — '+r.l:'')})));
  const op=all.filter(x=>!x.e.fx),cl=all.filter(x=>x.e.fx).sort((a,b)=>b.e.fx.localeCompare(a.e.fx));const tot=all.reduce((t,x)=>t+(+x.e.c||0),0);
  $('mk1').innerHTML=[[op.length,'أعطال مفتوحة'],[cl.length,'أعطال اتصلّحت'],[tot+' ج.م','إجمالي تكلفة الصيانة']].map(([v,l])=>`<div class="glass kpi"><b>${v}</b><span>${l}</span></div>`).join('');
